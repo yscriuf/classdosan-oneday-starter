@@ -21,4 +21,5 @@
 ## 산출물 준비 상태 (복구 시 참고)
 - draft.md: X
 - design.md: X
+- info.md: X
 - service-prd.md: X
