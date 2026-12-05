@@ -1,0 +1,13 @@
+# Files that must never be uploaded to Vercel.
+# .env holds the deploy token and the temporary password — it stays on this computer only.
+.env*
+
+# Same as .gitignore (a .vercelignore replaces .gitignore for uploads, so repeat the essentials)
+node_modules
+.next
+out
+build
+.vercel
+.DS_Store
+*.pem
+*.tsbuildinfo
