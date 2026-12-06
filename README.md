@@ -18,4 +18,4 @@
 
 ## 들어 있는 것
 - `/` 소개 페이지, `/app` 본 서비스. `/app` 아래는 임시 비밀번호로 잠겨 있습니다(`proxy.ts`, `/login`).
-- `.env` — 배포 토큰(`VERCEL_TOKEN`)과 임시 비밀번호(`APP_PASSWORD`)를 적는 파일입니다. 수업 첫 단계에서 Claude가 `.env.example`을 복사해 만들어 줍니다. 내 컴퓨터에만 있고 git과 Vercel에는 올라가지 않습니다.
+- `.env` — 배포 토큰(`VERCEL_TOKEN`)과 임시 비밀번호(`APP_PASSWORD`)를 적는 파일입니다. 수업 첫 단계에서 Claude가 빈 파일로 만들어 줍니다. 내 컴퓨터에만 있고 git과 Vercel에는 올라가지 않습니다.
