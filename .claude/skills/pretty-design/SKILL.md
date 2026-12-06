@@ -35,6 +35,9 @@ description: 화면을 만들거나 고칠 때(소개 페이지, 본 서비스, 
   --bg: #F7F8FA; --surface: #FFFFFF; --ink: #141A26; --muted: #5B6475;
   --line: #E3E7EE; --accent: #1F4FD8; --on-accent: #FFFFFF;
   --radius: 10px;
+  /* keep this line from the original globals.css */
+  --font-pretendard: "Pretendard", "Pretendard Variable", -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", sans-serif;
 }
 @theme inline {
   --color-bg: var(--bg); --color-surface: var(--surface); --color-ink: var(--ink);
@@ -45,7 +48,7 @@ description: 화면을 만들거나 고칠 때(소개 페이지, 본 서비스, 
 body { background: var(--bg); color: var(--ink); font-family: var(--font-pretendard); }
 ```
 
-- 기존 `--background`·`--foreground`와 `prefers-color-scheme: dark` 블록은 지운다. 톤은 하나만 쓴다(시스템 다크 모드에 따라 화면이 바뀌면 여러분이 당황한다).
+- 기존 `--background`·`--foreground`와 `prefers-color-scheme: dark` 블록은 지운다. `--font-pretendard` 줄은 지우지 않는다(지우면 한글 폰트가 빠진다). 톤은 하나만 쓴다(시스템 다크 모드에 따라 화면이 바뀌면 여러분이 당황한다).
 - Pretendard `@import`와 `@import "tailwindcss"` 두 줄, 그리고 그 순서는 **건드리지 않는다.**
 - 컴포넌트에서는 `bg-bg`, `bg-surface`, `text-ink`, `text-muted`, `border-line`, `bg-accent`, `text-on-accent`만 쓴다. `bg-blue-600`이나 `#1F4FD8` 같은 값을 화면 코드에 직접 쓰지 않는다. 이래야 소개 페이지(`/`)와 본 서비스(`/app`)의 톤이 맞고, 나중에 색을 바꿀 때 한 곳만 고치면 된다.
 

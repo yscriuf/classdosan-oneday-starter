@@ -22,7 +22,7 @@ export default async function LoginPage({
       <form action={login} className="w-full max-w-sm space-y-5">
         <div className="space-y-2">
           <h1 className="text-2xl font-semibold tracking-tight">비밀번호를 입력해 주세요</h1>
-          <p className="text-sm text-foreground/60">
+          <p className="text-sm text-neutral-500">
             이 화면부터는 비밀번호를 아는 사람만 볼 수 있어요.
           </p>
         </div>
@@ -34,7 +34,7 @@ export default async function LoginPage({
           autoFocus
           autoComplete="current-password"
           aria-label="비밀번호"
-          className="w-full rounded-lg border border-foreground/20 bg-transparent px-4 py-3 text-base outline-none focus:border-foreground/60"
+          className="w-full rounded-lg border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-900 outline-none focus:border-neutral-500"
         />
         {message ? (
           <p role="alert" className="text-sm text-red-600">
@@ -43,7 +43,7 @@ export default async function LoginPage({
         ) : null}
         <button
           type="submit"
-          className="w-full rounded-lg bg-foreground px-4 py-3 text-base font-medium text-background"
+          className="w-full rounded-lg bg-neutral-900 px-4 py-3 text-base font-medium text-white"
         >
           들어가기
         </button>
