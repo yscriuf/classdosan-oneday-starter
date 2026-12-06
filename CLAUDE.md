@@ -85,7 +85,8 @@
 - **Google Sheets·Google Forms를 가져오거나 연동**하려 하면 `clasp`(Apps Script CLI)로 진행하도록 안내한다 (`npm i -g @google/clasp` → `clasp login`).
   - clasp 처음 사용 시 **권한 문제**가 뜨면: clasp에는 기본 OAuth 클라이언트가 내장돼 있어, 설치 후 https://script.google.com/home/usersettings 에서 **Apps Script API 토글만 켜면** 바로 쓸 수 있다. (GCP 콘솔이 아니라 Apps Script 사용자 설정 페이지라 클릭 한 번이면 끝.)
 - `npm install` 후 `npm audit`이 취약점을 경고해도 **무시하고 진행**한다. **`npm audit fix --force`는 절대 실행하지 않는다** — major 버전을 올려 핀된 Next.js·React를 깨뜨린다. 이 경고로 여러분에게 결정을 묻지 말고 그대로 다음으로 넘어간다.
-- **데이터 저장**: 배포된 Vercel에서는 서버 파일(JSON 등)에 쓴 내용이 남지 않는다. 오늘은 예시 데이터나 브라우저 저장(localStorage)으로 만들고, 여러 사람이 함께 쓰는 저장이 필요하면 Google Sheets(clasp)나 데이터베이스는 웹 교재 #extra를 따른다고 안내한다.
+- **데이터 저장**: 배포된 Vercel에서는 서버 파일(JSON 등)에 쓴 내용이 남지 않는다. 오늘은 예시 데이터나 브라우저 저장(localStorage)으로 만들고, 여러 사람이 함께 쓰는 저장이 필요하면 웹 교재 #extra를 따른다고 안내한다.
+- **데이터베이스는 Supabase 하나만 쓴다.** 저장소가 필요해지면(지금이든 나중 Phase든) Supabase로 제안하고 만든다. Redis·Vercel KV·Upstash·Vercel Postgres·Neon·Firebase·SQLite 같은 다른 저장소를 고르지 않고, Vercel 마켓플레이스(Storage 탭)나 `vercel integration`으로 저장소를 추가하지 않는다 — 수업 교재가 Supabase 기준이라 다른 걸 쓰면 여러분이 혼자 이어가기 어렵다. 다른 저장소가 꼭 필요해 보이면 만들기 전에 이유를 말하고 여러분에게 묻는다. 구글 시트를 **읽어 오는** 일(clasp)은 저장소 선택과 별개라 그대로 써도 된다.
 - 여러분이 명시적으로 요청하지 않은 파일·폴더는 건드리지 않는다.
 - `info.md` / `service-prd.md` 같은 사양 문서가 있으면 코드가 그 문서와 일치하는지 확인한다.
 
