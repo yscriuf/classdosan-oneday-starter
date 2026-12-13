@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { login } from "./actions";
 import { safeNext } from "@/lib/gate";
+import { SERVICE } from "@/lib/service";
 
 export const metadata: Metadata = { title: "비밀번호 입력", robots: { index: false } };
 
@@ -21,9 +22,12 @@ export default async function LoginPage({
     <main className="flex flex-1 items-center justify-center px-6 py-24">
       <form action={login} className="w-full max-w-sm space-y-5">
         <div className="space-y-2">
+          {SERVICE.name ? (
+            <p className="text-sm font-medium text-neutral-500">{SERVICE.name}</p>
+          ) : null}
           <h1 className="text-2xl font-semibold tracking-tight">비밀번호를 입력해 주세요</h1>
           <p className="text-sm text-neutral-500">
-            이 화면부터는 비밀번호를 아는 사람만 볼 수 있어요.
+            {SERVICE.tagline ? `${SERVICE.tagline} ` : ""}비밀번호를 아는 사람만 볼 수 있어요.
           </p>
         </div>
         <input type="hidden" name="next" value={safeNext(next)} />

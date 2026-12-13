@@ -1,4 +1,4 @@
-// Temporary password gate for the main service (/app).
+// Temporary password gate for the whole site.
 // The password lives in the APP_PASSWORD environment variable (.env locally, Vercel env in production).
 import { createHash, timingSafeEqual } from "node:crypto";
 
@@ -15,7 +15,9 @@ export function safeEqual(a: string, b: string): boolean {
   return x.length === y.length && timingSafeEqual(x, y);
 }
 
-// Only allow redirects back into the main service.
+// Only allow redirects to a path inside this site (never another host, never back to /login).
 export function safeNext(next: string | undefined | null): string {
-  return next && /^\/app(\/|$|\?)/.test(next) ? next : "/app";
+  if (!next || !/^\/(?![/\\])/.test(next)) return "/";
+  if (/^\/login(\/|\?|$)/.test(next)) return "/";
+  return next;
 }

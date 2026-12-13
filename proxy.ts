@@ -1,9 +1,12 @@
-// Locks the main service (/app). The intro page (/) stays public.
+// Locks the whole site. Only the password screen (/login) is open.
 // Next.js 16: this file replaces middleware.ts.
 import { NextResponse, type NextRequest } from "next/server";
 import { GATE_COOKIE, gateToken, safeEqual } from "@/lib/gate";
 
 export function proxy(request: NextRequest) {
+  const { pathname, search } = request.nextUrl;
+  if (pathname === "/login") return NextResponse.next();
+
   const password = process.env.APP_PASSWORD;
   const url = request.nextUrl.clone();
 
@@ -18,12 +21,13 @@ export function proxy(request: NextRequest) {
   const cookie = request.cookies.get(GATE_COOKIE)?.value ?? "";
   if (safeEqual(cookie, gateToken(password))) return NextResponse.next();
 
-  const next = request.nextUrl.pathname + request.nextUrl.search;
   url.pathname = "/login";
-  url.search = `?next=${encodeURIComponent(next)}`;
+  url.search = `?next=${encodeURIComponent(pathname + search)}`;
   return NextResponse.redirect(url);
 }
 
 export const config = {
-  matcher: ["/app", "/app/:path*"],
+  // Everything except Next.js build assets and the favicon goes through the lock,
+  // including pages, API routes and files in public/.
+  matcher: ["/((?!_next/static|_next/image|favicon.ico).*)"],
 };
