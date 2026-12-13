@@ -19,7 +19,8 @@ export default async function LoginPage({
   const message = error ? MESSAGES[error] : undefined;
 
   return (
-    <main className="flex flex-1 items-center justify-center px-6 py-24">
+    // Fixed light colors on purpose: this screen must stay readable whatever theme the tool uses.
+    <main className="flex min-h-screen flex-1 items-center justify-center bg-white px-6 py-24 text-neutral-900">
       <form action={login} className="w-full max-w-sm space-y-5">
         <div className="space-y-2">
           {SERVICE.name ? (
