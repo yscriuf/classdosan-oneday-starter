@@ -1,10 +1,13 @@
 // Locks the whole site. Only the password screen (/login) is open.
+// Set LOCKED to false in lib/service.ts to publish without a password.
 // Next.js 16: this file replaces middleware.ts.
 import { NextResponse, type NextRequest } from "next/server";
 import { GATE_COOKIE, gateToken, safeEqual } from "@/lib/gate";
+import { LOCKED } from "@/lib/service";
 
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
+  if (!LOCKED) return NextResponse.next();
   if (pathname === "/login") return NextResponse.next();
 
   const password = process.env.APP_PASSWORD;
