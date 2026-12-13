@@ -18,5 +18,6 @@
 
 ## 들어 있는 것
 - 첫 화면(`/`)이 곧 내 업무 도구입니다. 비밀번호 화면(`/login`)을 뺀 사이트 전체가 임시 비밀번호로 잠겨 있습니다(`proxy.ts`). 비밀번호를 달고 싶지 않으면 Claude에게 그렇게 말하면 잠금 없이 올려 줍니다(`lib/service.ts`의 `LOCKED`).
+- `.claude/skills/` — Claude가 따르는 틀입니다. `pretty-design`은 화면 디자인, `visualize-prd`는 "아티팩트로 시각화해줘"라고 했을 때 그리는 틀입니다.
 - `service-prd.md` — 수업 중에 만드는 기획서입니다. 만들 것은 전부 이 문서를 근거로 합니다.
 - `.env` — 배포 토큰(`VERCEL_TOKEN`)과 임시 비밀번호(`APP_PASSWORD`)를 적는 파일입니다. 수업 첫 단계에서 Claude가 빈 파일로 만들어 줍니다. 내 컴퓨터에만 있고 git과 Vercel에는 올라가지 않습니다.
